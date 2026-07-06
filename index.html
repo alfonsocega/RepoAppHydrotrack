@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HydroTrack | Diseño Front-End</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">💧</div><div><h1>HydroTrack</h1><p>Gestión de elementos hidráulicos</p></div></div>
+    <nav class="menu">
+      <button class="menu-link active" data-screen="dashboard">Inicio</button>
+      <button class="menu-link" data-screen="consulta">Consulta</button>
+      <button class="menu-link" data-screen="resultados">Resultados</button>
+      <button class="menu-link" data-screen="ficha">Ficha técnica</button>
+      <button class="menu-link" data-screen="mapa">Mapa</button>
+      <button class="menu-link" data-screen="observaciones">Observaciones</button>
+      <button class="menu-link" data-screen="historial">Historial</button>
+      <button class="menu-link" data-screen="fotografias">Fotografías</button>
+      <button class="menu-link" data-screen="usuarios">Usuarios</button>
+    </nav>
+    <div class="sidebar-footer"><p>Usuario activo</p><strong>Inspector Senior</strong><button id="btnCerrarSesion">Cerrar sesión</button></div>
+  </aside>
+
+  <main class="main-content">
+    <section id="login" class="screen login-screen visible">
+      <div class="login-panel">
+        <div class="logo-large">💧</div>
+        <h2>Gestión inteligente de infraestructura hídrica</h2>
+        <p>Consulta, registra y administra elementos de red de agua potable desde una plataforma clara, segura y orientada al trabajo operativo en campo.</p>
+        <div class="metrics"><article><strong>10K+</strong><span>Elementos</span></article><article><strong>2.4K</strong><span>Registros</span></article><article><strong>98%</strong><span>Disponibilidad</span></article></div>
+      </div>
+      <form class="login-card" id="loginForm">
+        <h3>Bienvenido</h3><p>Ingresa tus credenciales para acceder al sistema</p>
+        <label for="correo">Correo electrónico</label><input id="correo" type="email" placeholder="usuario@hydrotrack.com" required>
+        <label for="contrasena">Contraseña</label><input id="contrasena" type="password" placeholder="••••••••" required>
+        <button type="submit" class="btn-primary">Ingresar</button><a href="#">¿Olvidaste tu contraseña?</a>
+      </form>
+    </section>
+
+    <section id="dashboard" class="screen">
+      <header class="screen-header"><div><span class="eyebrow">Panel principal</span><h2>Panel de control</h2><p>Resumen operativo y accesos rápidos a los módulos del sistema.</p></div><button class="btn-secondary" data-screen="consulta">Nueva consulta</button></header>
+      <div class="kpi-grid"><article class="kpi-card"><span>🔎</span><strong>142</strong><p>Elementos consultados</p></article><article class="kpi-card"><span>📝</span><strong>8</strong><p>Observaciones pendientes</p></article><article class="kpi-card"><span>📡</span><strong>3</strong><p>Registros offline</p></article><article class="kpi-card"><span>🔄</span><strong>OK</strong><p>Sincronización</p></article></div>
+      <div class="dashboard-grid">
+        <article class="card wide"><h3>Actividad reciente</h3><div class="activity-item"><div class="activity-icon">💧</div><div><strong>HT-00421 - Válvula de compuerta</strong><p>Observación registrada por inspector de campo.</p></div><span class="status success">Operativo</span></div><div class="activity-item"><div class="activity-icon">🚧</div><div><strong>HT-00388 - Hidrante</strong><p>Elemento marcado para mantenimiento preventivo.</p></div><span class="status warning">Mantenimiento</span></div></article>
+        <article class="card"><h3>Estado del sistema</h3><p><strong>Conexión:</strong> Activa</p><p><strong>Última sincronización:</strong> Hoy 14:30</p><p><strong>Registros pendientes:</strong> 3</p><button class="btn-light" data-screen="historial">Ver historial</button></article>
+      </div>
+    </section>
+
+    <section id="consulta" class="screen">
+      <header class="screen-header"><div><span class="eyebrow">Módulo de búsqueda</span><h2>Consulta de elementos</h2><p>Busca por IPID, número de válvula, tipo de elemento, estado o zona.</p></div></header>
+      <form class="form-card" id="formBusqueda"><h3>Criterios de búsqueda</h3><label for="ipid">IPID o número de válvula</label><input id="ipid" type="text" placeholder="Ej: HT-00421 o V-1234"><label for="tipoElemento">Tipo de elemento</label><select id="tipoElemento"><option>Todos los tipos</option><option>Válvula</option><option>Hidrante</option><option>Tubería</option></select><label for="estadoElemento">Estado</label><select id="estadoElemento"><option>Todos los estados</option><option>Operativo</option><option>En mantenimiento</option><option>Fuera de servicio</option></select><div class="button-row"><button type="submit" class="btn-primary">Buscar</button><button type="reset" class="btn-light">Limpiar</button></div></form>
+    </section>
+
+    <section id="resultados" class="screen">
+      <header class="screen-header"><div><span class="eyebrow">Consulta</span><h2>Resultados de búsqueda</h2><p>Listado de elementos encontrados según los criterios ingresados.</p></div></header>
+      <div class="table-card"><table><thead><tr><th>IPID</th><th>Tipo</th><th>Ubicación</th><th>Zona</th><th>Estado</th><th>Acción</th></tr></thead><tbody><tr><td>HT-00421</td><td>Válvula de compuerta</td><td>Av. Las Américas 1240</td><td>Centro</td><td><span class="status success">Operativo</span></td><td><button class="btn-small" data-screen="ficha">Ver ficha</button></td></tr><tr><td>HT-00388</td><td>Hidrante</td><td>Carrera 45 #12-80</td><td>Norte</td><td><span class="status warning">Mantenimiento</span></td><td><button class="btn-small" data-screen="ficha">Ver ficha</button></td></tr></tbody></table></div>
+    </section>
+
+    <section id="ficha" class="screen">
+      <header class="screen-header"><div><span class="eyebrow">Elemento seleccionado</span><h2>Ficha técnica</h2><p>HT-00421 · Válvula de compuerta</p></div><div class="button-row"><button class="btn-secondary" data-screen="mapa">Ver mapa</button><button class="btn-light" data-screen="fotografias">Fotografías</button></div></header>
+      <div class="detail-grid"><article class="card"><h3>Datos técnicos</h3><div class="info-list"><p><strong>IPID:</strong> HT-00421</p><p><strong>Tipo:</strong> Válvula de compuerta</p><p><strong>Número:</strong> V-00421-NC</p><p><strong>Diámetro:</strong> 6” / 150 mm</p><p><strong>Marca:</strong> WATAC</p><p><strong>Número de vueltas:</strong> 14</p><p><strong>Función:</strong> Apertura total</p><p><strong>Ubicación:</strong> Av. Las Américas 1240</p></div></article><article class="card"><h3>Última observación</h3><p>Válvula en buen estado general. Se sugiere prueba de apertura completa en la próxima visita.</p><span class="status success">Operativo</span><div class="summary-boxes"><div><strong>12</strong><span>Observaciones</span></div><div><strong>5</strong><span>Fotografías</span></div><div><strong>2026</strong><span>Instalación</span></div></div><button class="btn-primary" data-screen="observaciones">Registrar observación</button></article></div>
+    </section>
+
+    <section id="mapa" class="screen">
+      <header class="screen-header"><div><span class="eyebrow">Georreferenciación</span><h2>Mapa y ubicación</h2><p>Visualización geográfica del activo hidráulico seleccionado.</p></div></header>
+      <div class="map-grid"><div class="map-box"><div class="map-pin">📍</div><strong>HT-00421</strong><p>Contenedor del mapa / Google Maps</p></div><aside class="card"><h3>Coordenadas</h3><p><strong>Latitud:</strong> 4.710989</p><p><strong>Longitud:</strong> -74.070892</p><p><strong>Dirección:</strong> Av. Las Américas 1240</p><button class="btn-secondary" id="copiarCoordenadas">Copiar coordenadas</button></aside></div>
+    </section>
+
+    <section id="observaciones" class="screen">
+      <header class="screen-header"><div><span class="eyebrow">Registro operativo</span><h2>Registro de observación</h2><p>Formulario para documentar novedades, hallazgos o incidencias de campo.</p></div></header>
+      <form class="form-card" id="formObservacion"><label for="ipidObservacion">IPID del elemento</label><input id="ipidObservacion" type="text" value="HT-00421"><label for="fechaObservacion">Fecha de observación</label><input id="fechaObservacion" type="date" value="2026-06-07"><label for="estadoObservacion">Estado del elemento</label><select id="estadoObservacion"><option>Operativo</option><option>En mantenimiento</option><option>Fuera de servicio</option><option>En inspección</option></select><label for="textoObservacion">Observación</label><textarea id="textoObservacion" placeholder="Describa el estado del elemento, hallazgos o novedades observadas."></textarea><div class="button-row"><button class="btn-primary" type="submit">Guardar observación</button><button class="btn-light" type="reset">Cancelar</button></div></form>
+    </section>
+
+    <section id="historial" class="screen"><header class="screen-header"><div><span class="eyebrow">Trazabilidad</span><h2>Historial de observaciones</h2><p>Consulta cronológica de registros realizados sobre el elemento seleccionado.</p></div></header><div class="timeline" id="timelineObservaciones"><article class="timeline-item"><span></span><div><strong>07/06/2026 · Inspector Senior</strong><p>Válvula operativa. Se recomienda lubricación preventiva.</p></div></article><article class="timeline-item"><span></span><div><strong>12/05/2026 · Técnico de campo</strong><p>Registro fotográfico actualizado. No se observan fugas visibles.</p></div></article></div></section>
+
+    <section id="fotografias" class="screen"><header class="screen-header"><div><span class="eyebrow">Evidencias</span><h2>Galería de fotografías</h2><p>Evidencias visuales asociadas al elemento HT-00421.</p></div><button class="btn-secondary" id="btnCargarFoto">Cargar fotografía</button></header><div class="photo-grid"><article class="photo-card"><div class="photo-preview blue">📷</div><h3>Vista general válvula</h3><p>2.4 MB · 2026-06-07</p><button class="btn-small">Ver</button></article><article class="photo-card"><div class="photo-preview green">📷</div><h3>Detalle empaque y sello</h3><p>1.8 MB · 2026-06-07</p><button class="btn-small">Ver</button></article><article class="photo-card"><div class="photo-preview purple">📷</div><h3>Interior cámara de acceso</h3><p>3.1 MB · 2026-06-07</p><button class="btn-small">Ver</button></article></div></section>
+
+    <section id="usuarios" class="screen"><header class="screen-header"><div><span class="eyebrow">Administración</span><h2>Gestión de usuarios</h2><p>Administración de usuarios, roles y estados de acceso al sistema.</p></div><button class="btn-secondary" id="btnCrearUsuario">Crear usuario</button></header><div class="table-card"><table><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr><td>Carlos Ramírez</td><td>cramirez@hydrotrack.com</td><td>Técnico de campo</td><td><span class="status success">Activo</span></td><td><button class="btn-small">Editar</button></td></tr><tr><td>María Torres</td><td>mtorres@hydrotrack.com</td><td>Supervisor</td><td><span class="status success">Activo</span></td><td><button class="btn-small">Editar</button></td></tr><tr><td>Paula Gómez</td><td>pgomez@hydrotrack.com</td><td>Administrador</td><td><span class="status inactive">Inactivo</span></td><td><button class="btn-small">Editar</button></td></tr></tbody></table></div></section>
+  </main>
+
+  <div id="toast" class="toast">Acción realizada correctamente</div>
+  <script src="script.js"></script>
+</body>
+</html>
